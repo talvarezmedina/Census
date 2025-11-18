@@ -7,36 +7,45 @@ public class Municipality {
     private ArrayList<City> cities;
 
     public Municipality(String name_) {
-        // Implementation pending
+        this.name = name_;
+        this.cities = new ArrayList<>();
     }
 
-    public Municipality add(City city) {
-        // Implementation pending
-        return null;
-    }
+    /* public Municipality add(City city) {
+        cities.add(city);
+        return this;  // enables chaining
+    } */
 
-    public int getPopulation() {
-        // Implementation pending
-        return 0;
-    }
-
-    public int getCities() {
-        // Implementation pending
-        return 0;
-    }
-
-    public City getCity(int i) {
-        // Implementation pending
-        return null;
-    }
-
-    public String toString() {
-        // Implementation pending
-        return null;
+    public void add(City city) {
+        cities.add(city);
     }
 
     public String getName() {
-        // Implementation pending
-        return null;
+        return name;
+    }
+
+    public int getPopulation() {
+        int total = 0;
+        for (City c : cities) {
+            total += c.getPopulation();
+        }
+        return total;
+    }
+
+    // Returns the number of cities
+    public int getCities() {
+        return cities.size();
+    }
+
+    public City getCity(int i) {
+        if (i < 0 || i >= cities.size()) {
+            return null;
+        }
+        return cities.get(i);
+    }
+
+    @Override
+    public String toString() {
+        return "Municipality{name='" + name + "', cities=" + cities + "}";
     }
 }

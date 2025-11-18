@@ -6,22 +6,22 @@ public class City {
     private int population;
 
     public City(String name_, int population_) {
-        // Implementation pending
+        this.name = name_;
+        this.population = population_;
     }
 
+    @Override
     public String toString() {
-        // Implementation pending
-        return null;
+        return "City[name='" + name + "', population=" + population + "]";
     }
 
     public int getPopulation() {
-        // Implementation pending
-        return 0;
+        return population;
     }
 
     public String getName() {
-        // Implementation pending
-        return null;
+        return name;
     }
 }
+
 

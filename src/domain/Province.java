@@ -7,41 +7,49 @@ public class Province {
     private ArrayList<Municipality> municipalities;
 
     public Province(String name_) {
-        // Implementation pending
+        this.name = name_;
+        this.municipalities = new ArrayList<>();
     }
 
-    public Province add(Municipality municipality) {
-        // Implementation pending
-        return null;
+    /* public Province add(Municipality municipality) {
+        municipalities.add(municipality);
+        return this;   // enables chaining
+    } */
+
+    public void add(Municipality municipality) {
+        municipalities.add(municipality);
     }
 
     public String getName() {
-        // Implementation pending
-        return null;
+        return name;
     }
 
     public int getPopulation() {
-        // Implementation pending
-        return 0;
+        int total = 0;
+        for (Municipality m : municipalities) {
+            total += m.getPopulation();
+        }
+        return total;
     }
 
     public ArrayList<Municipality> getMunicipalities() {
-        // Implementation pending
-        return null;
+        return municipalities;
     }
 
     public Municipality getMunicipality(int i) {
-        // Implementation pending
-        return null;
-    }
-
-    public String toString() {
-        // Implementation pending
-        return null;
+        if (i < 0 || i >= municipalities.size()) {
+            return null;
+        }
+        return municipalities.get(i);
     }
 
     public int size() {
-        // Implementation pending
-        return 0;
+        return municipalities.size();
+    }
+
+    @Override
+    public String toString() {
+        return "Province{name='" + name + "', municipalities=" + municipalities + "}";
     }
 }
+

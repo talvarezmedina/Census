@@ -6,43 +6,50 @@ public class Country {
     private String name;
     private ArrayList<Province> provinces = new ArrayList<>();
 
-    public Country add(Province province) {
-        // Implementation pending
-        return null;
+    /* public Country add(Province province) {
+        provinces.add(province);
+        return this;   // allows chaining: country.add(p1).add(p2);
+    } */
+
+    public void add(Province province) {
+        this.provinces.add(province);
     }
 
     public String getName() {
-        // Implementation pending
-        return null;
+        return name;
     }
 
     public Country setName(String name_) {
-        // Implementation pending
-        return null;
+        this.name = name_;
+        return this;  // fluent setter
     }
 
     public int getPopulation() {
-        // Implementation pending
-        return 0;
+        int total = 0;
+        for (Province p : provinces) {
+            total += p.getPopulation();
+        }
+        return total;
     }
 
     public ArrayList<Province> getProvinces() {
-        // Implementation pending
-        return null;
+        return provinces;
     }
 
     public Province getProvince(int i) {
-        // Implementation pending
-        return null;
-    }
-
-    public String toString() {
-        // Implementation pending
-        return null;
+        if (i < 0 || i >= provinces.size()) {
+            return null;
+        }
+        return provinces.get(i);
     }
 
     public int size() {
-        // Implementation pending
-        return 0;
+        return provinces.size();
+    }
+
+    @Override
+    public String toString() {
+        return "Country{name='" + name + "', provinces=" + provinces + "}";
     }
 }
+
